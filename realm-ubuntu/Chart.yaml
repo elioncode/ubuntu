@@ -1,0 +1,6 @@
+apiVersion: v2
+name: realm-ubuntu
+description: Helm chart for webhook-driven PR deployments of the ubuntu image
+type: application
+version: 0.1.0
+appVersion: "24.04"

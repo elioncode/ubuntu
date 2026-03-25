@@ -1,0 +1,33 @@
+{{- if .Values.ubuntu24.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: ubuntu24
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app: {{ default "ubuntu24" .Values.ubuntu24.labels.app | quote }}
+    logging: {{ default "ubuntu24" .Values.ubuntu24.labels.logging | quote }}
+spec:
+  replicas: {{ .Values.ubuntu24.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ubuntu24
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ubuntu24
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app: {{ default "ubuntu24" .Values.ubuntu24.labels.app | quote }}
+        logging: {{ default "ubuntu24" .Values.ubuntu24.labels.logging | quote }}
+    spec:
+      containers:
+        - name: ubuntu24
+          image: "{{ .Values.ubuntu24.image.repository }}:{{ .Values.ubuntu24.image.tag }}"
+          imagePullPolicy: {{ .Values.ubuntu24.image.pullPolicy }}
+          command:
+            {{- range .Values.ubuntu24.command }}
+            - {{ . | quote }}
+            {{- end }}
+{{- end }}

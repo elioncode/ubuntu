@@ -1,0 +1,14 @@
+ubuntu24:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: baseimg/ubuntu
+    tag: "2404"
+    pullPolicy: Always
+  command:
+    - /bin/sh
+    - -c
+    - while true; do date; echo 'time sleep'; sleep 3; done;
+  labels:
+    app: ubuntu24
+    logging: ubuntu24

@@ -1,0 +1,8 @@
+component_detection:
+  root_key: ""
+  managed_components:
+    - ubuntu24
+dependencies: {}
+disable_policy:
+  preferred: replicaCount
+  fallback: enabled
