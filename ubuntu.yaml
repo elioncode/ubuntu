@@ -24,3 +24,4 @@ spec:
         image: baseimg/ubuntu:2404
         imagePullPolicy: Always
         name: ubuntu24
+
